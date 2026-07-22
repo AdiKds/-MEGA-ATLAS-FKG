@@ -206,7 +206,7 @@ body:not(.simple-mode) .simple-only{display:none !important}
             <p><strong class="text-cyan-400">2. Fitur Pencarian (Search):</strong> Cari materi kuliah dengan cepat melalui kolom pencarian di baris atas.</p>
             <p><strong class="text-emerald-400">3. Mode Flashcard & Progress:</strong> Klik ikon <i class="fa-solid fa-clone"></i> untuk berlatih kartu memori. Pantau % slide dan kuis terjawab di sidebar kiri.</p>
             <p><strong class="text-amber-400">4. Simulasi Ujian:</strong> Klik ikon <i class="fa-solid fa-file-signature"></i> untuk masuk ke ujian acak (Timer 40 menit).</p>
-            <p><strong class="text-blue-400">5. DentBot Chatbot:</strong> Temukan asisten kucing di pojok kanan bawah, dilengkapi AI Cerdas menjawab 12 Modul + Shortcut Profil Programmer.</p>
+            <p><strong class="text-blue-400">5. DentBot Chatbot:</strong> Temukan asisten kucing di pojok kanan bawah, dilengkapi AI Cerdas menjawab 12 Modul + Fitur Suara (TTS) + Shortcut Profil Programmer & My Aplikasi.</p>
         </div>
     </div>
 </div>
@@ -349,9 +349,15 @@ body:not(.simple-mode) .simple-only{display:none !important}
                 <span class="text-[9px] md:text-[10px] font-bold text-pink-400 uppercase tracking-widest mt-0.5 hari-realtime">Memuat...</span>
             </div>
             
-            <div class="flex justify-center mt-1">
-                <button onclick="botProgrammerInfo()" class="bg-slate-800 hover:bg-slate-700 border border-pink-500/50 text-[10px] text-pink-300 px-4 py-1.5 rounded-full flex items-center gap-2 transition-all shadow-md font-bold uppercase tracking-wider cursor-pointer hover:scale-105">
-                    <i class="fa-solid fa-user-astronaut text-pink-400 text-sm"></i> Shortcut Programmer
+            <div class="flex justify-center gap-2 mt-2 flex-wrap">
+                <button onclick="botProgrammerInfo()" class="bg-slate-800 hover:bg-slate-700 border border-pink-500/50 text-[10px] text-pink-300 px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all shadow-md font-bold uppercase tracking-wider cursor-pointer hover:scale-105">
+                    <i class="fa-solid fa-user-astronaut text-pink-400"></i> Programmer
+                </button>
+                <button onclick="botMyAplikasi()" class="bg-slate-800 hover:bg-slate-700 border border-cyan-500/50 text-[10px] text-cyan-300 px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all shadow-md font-bold uppercase tracking-wider cursor-pointer hover:scale-105">
+                    <i class="fa-solid fa-layer-group text-cyan-400"></i> My Aplikasi
+                </button>
+                <button type="button" onclick="toggleVoiceStyle()" class="bg-slate-800 hover:bg-slate-700 border border-purple-500/50 text-[10px] text-purple-300 px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all shadow-md font-bold uppercase tracking-wider cursor-pointer hover:scale-105" title="Rotasi Gaya Suara TTS">
+                    <i class="fa-solid fa-headphones text-purple-400"></i> Suara AI
                 </button>
             </div>
         </div>
@@ -359,7 +365,7 @@ body:not(.simple-mode) .simple-only{display:none !important}
         <div id="chatbot-messages" class="hide-scrollbar">
             <div class="chat-msg chat-bot shadow-sm">
                 <strong class="text-pink-400 block mb-1 text-xs"><i class="fa-solid fa-cat mr-1"></i> DentBot:</strong> 
-                Meong! Saya asisten Atlas 3.3. Saya paham anatomi, sariawan, orto, hingga AI & Laser Yomi! Mau bahas modul mana?
+                Meong! Saya asisten Atlas 3.3. Saya paham anatomi, sariawan, orto, hingga AI & Laser Yomi! Ketik topik gigi yang ingin dibahas, atau Anda juga bisa menanyakan hal lain (akan saya carikan di Wikipedia/Google).
             </div>
         </div>
         
@@ -869,6 +875,81 @@ function answerQuiz(slideId, qIdx, optIdx, el) {
 const chatbot = document.getElementById('chatbot-window');
 function toggleChatbot() { if(chatbot) chatbot.classList.toggle('active'); }
 
+const apps = [
+    {u:"https://adikds.github.io/jarvis-ai/",i:"fa-robot",n:"JARVIS AI"},
+    {u:"https://adikds.github.io/edu-market-pro/",i:"fa-graduation-cap",n:"EduMarket Pro"},
+    {u:"https://adikds.github.io/iptv-terminal/",i:"fa-tv",n:"IPTV Terminal"},
+    {u:"https://adikds.github.io/TV-streaming-live/",i:"fa-signal",n:"TV Streaming Live"},
+    {u:"https://adikds.github.io/Al-Quran-Karim/",i:"fa-book-quran",n:"Al-Quran Karim"},
+    {u:"https://adikds.github.io/-MEGA-ATLAS-FKG/",i:"fa-tooth",n:"Mega Atlas FKG"},
+    {u:"https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/",i:"fa-wave-square",n:"Tsunami Alert"},
+    {u:"https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/",i:"fa-temperature-half",n:"El Nino La Nina"},
+    {u:"https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/",i:"fa-wind",n:"Angin Muson"},
+    {u:"https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/",i:"fa-water",n:"Dam Analytics"},
+    {u:"https://adikds.github.io/WAY-APU-DAM/",i:"fa-building-shield",n:"Way Apu Dam"},
+    {u:"https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/",i:"fa-sitemap",n:"EDA AI Agents"},
+    {u:"https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/",i:"fa-mountain",n:"GeoStructPro 15"},
+    {u:"https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/",i:"fa-layer-group",n:"GeoStruct Pro 20"},
+    {u:"https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/",i:"fa-cubes",n:"USCS Soil"},
+    {u:"https://adikds.github.io/AERORADAR-PRO/",i:"fa-plane",n:"AeroRadar Pro"},
+    {u:"https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/",i:"fa-water-ladder",n:"HydraCanal Pro"},
+    {u:"https://adikds.github.io/financial-planner/",i:"fa-chart-line",n:"Financial Planner"},
+    {u:"https://adikds.github.io/business-suite/",i:"fa-chart-bar",n:"Business Suite"},
+    {u:"https://adikds.github.io/stock-manager/",i:"fa-boxes-stacked",n:"Stock Manager"},
+    {u:"https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/",i:"fa-cash-register",n:"POS Terminal Pro"},
+    {u:"https://adikds.github.io/KEUANGANKU/",i:"fa-cash-register",n:"Keuanganku"},
+    {u:"https://adikds.github.io/DARUSSYIFA-MEDIKA/",i: "fa-hospital",n:"DARUSSYIFA"},
+    {u:"https://adikds.github.io/SKIN_SYIFA_AI/",i: "fa-magnifying-glass-chart",n:"SKIN SYIFA"},
+    {u:"https://adikds.github.io/NEURO-PSYCH_AI/",i: "fa-brain",n:"NEURO-PSYCH"},
+    {u:"https://adikds.github.io/SMILE-SYIFA-AI/",i: "fa-face-smile",n:"SMILE SYIFA"},
+    {u:"https://adikds.github.io/DOKTER-AI/",i: "fa-user-doctor",n:"DOKTER AI"},
+    {u: "https://www.f15library.com/", i: "fa-book-open-reader",n: "F15 Library"},
+    {u: "https://adikds.github.io/ATLAS-GEOTEKNIK/", i: "fa-earth-americas",n: "Geotechnical"},
+    {u: "https://adikds.github.io/STATISTICS_for_ENGINEERS-/", i: "fa-chart-pie",n: "Stats Engineers"},
+    {u: "https://famelack.com/radio/id", i: "fa-radio", n: "Radio Online"},
+    {u: "https://famelack.com/tv/id", i: "fa-tv",n: "TV Famelack"},
+    {u: "https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/", i: "fa-brain",n: "Neurology"},
+    {u: "https://adikds.github.io/Adi_Newbie/", i: "fa-user-astronaut",n: "Adi Newbie" }
+];
+
+// === TTS (TEXT-TO-SPEECH) ENGINE ===
+let synth = window.speechSynthesis;
+let voices = [];
+let currentVoiceIndex = 0;
+
+function populateVoices() {
+    if (synth) {
+        voices = synth.getVoices().filter(v => v.lang.includes('id') || v.lang.includes('en'));
+        if(voices.length === 0) voices = synth.getVoices();
+    }
+}
+if (synth && synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = populateVoices;
+}
+
+function toggleVoiceStyle() {
+    if(!synth) { alert("TTS tidak didukung di browser ini."); return; }
+    if (voices.length === 0) populateVoices();
+    if (voices.length > 0) {
+        currentVoiceIndex = (currentVoiceIndex + 1) % voices.length;
+        alert("🎧 Gaya Suara AI diubah ke: " + voices[currentVoiceIndex].name);
+    } else {
+        alert("Tidak ada setelan suara yang ditemukan di perangkat Anda.");
+    }
+}
+
+function speakText(text) {
+    if (!synth) return;
+    if (synth.speaking) synth.cancel();
+    if (text !== '') {
+        let cleanText = text.replace(/<[^>]*>?/gm, ''); // Hapus tag HTML agar nyaman didengar
+        let utterThis = new SpeechSynthesisUtterance(cleanText);
+        if (voices.length > 0) utterThis.voice = voices[currentVoiceIndex];
+        utterThis.rate = 1.0;
+        synth.speak(utterThis);
+    }
+}
+
 function botProgrammerInfo() {
     const msgBox = document.getElementById('chatbot-messages');
     msgBox.innerHTML += `<div class="chat-msg chat-user shadow-md border border-cyan-400">Shortcut Profil Programmer</div>`;
@@ -879,47 +960,142 @@ function botProgrammerInfo() {
             <i class="fa-solid fa-code text-5xl absolute -right-2 -bottom-2 text-pink-400/10 z-0"></i>
             <strong class="text-cyan-400 block mb-3 border-b border-slate-600 pb-1.5 uppercase relative z-10 tracking-widest"><i class="fa-solid fa-id-badge mr-1"></i> Profil Pengembang</strong>
             <div class="flex flex-col gap-1.5 relative z-10 break-all text-[10px]">
-                <div><span class="text-pink-400 font-bold inline-block w-8">Nama</span>: Mohamad Hartadi</div>
-                <div><span class="text-emerald-400 font-bold inline-block w-8">WA</span>: <a href="https://wa.me/6282231036047" target="_blank" class="text-emerald-300 hover:underline">082231036047</a></div>
-                <div><span class="text-blue-400 font-bold inline-block w-8">FB</span>: <a href="https://facebook.com/m.hartadi" target="_blank" class="text-blue-300 hover:underline">fb.com/m.hartadi</a></div>
-                <div><span class="text-amber-400 font-bold inline-block w-8">Blog</span>: <a href="https://newbieonline7.blogspot.com" target="_blank" class="text-amber-300 hover:underline">newbieonline7.blogspot.com</a></div>
+                <div><span class="text-pink-400 font-bold inline-block w-8">Nama</span>: Mohamad Hartadi[cite: 1, 2]</div>
+                <div><span class="text-emerald-400 font-bold inline-block w-8">WA</span>: <a href="https://wa.me/6282231036047" target="_blank" class="text-emerald-300 hover:underline">082231036047</a>[cite: 1, 2]</div>
+                <div><span class="text-blue-400 font-bold inline-block w-8">FB</span>: <a href="https://facebook.com/m.hartadi" target="_blank" class="text-blue-300 hover:underline">fb.com/m.hartadi</a>[cite: 1, 2]</div>
+                <div><span class="text-amber-400 font-bold inline-block w-8">Blog</span>: <a href="https://newbieonline7.blogspot.com" target="_blank" class="text-amber-300 hover:underline">newbieonline7.blogspot.com</a>[cite: 1, 2]</div>
             </div>
             <p class="text-[9px] text-slate-400 mt-3 border-t border-slate-700 pt-1 text-center italic leading-relaxed">"Merajut kode dan teknologi demi senyum cerah kedokteran gigi masa depan."</p>
         </div>`;
+        speakText("Menampilkan informasi profil pengembang, Bapak Mohamad Hartadi.");
         setTimeout(() => { msgBox.scrollTop = msgBox.scrollHeight; }, 50);
     }, 500);
 }
 
-function handleChat(e) {
+function botMyAplikasi() {
+    const msgBox = document.getElementById('chatbot-messages');
+    msgBox.innerHTML += `<div class="chat-msg chat-user shadow-md border border-cyan-400">Shortcut My Aplikasi</div>`;
+    
+    setTimeout(() => {
+        let appsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">';
+        apps.forEach(app => {
+            appsHtml += `
+                <a href="${app.u}" target="_blank" class="flex items-center gap-2 p-2 bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 hover:border-cyan-400 rounded-lg transition-colors text-decoration-none shadow-sm cursor-pointer">
+                    <div class="w-6 h-6 flex items-center justify-center bg-cyan-950 rounded-full shrink-0 text-cyan-400 text-[10px]">
+                        <i class="fa-solid ${app.i}"></i>
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] font-bold text-slate-200 font-sans truncate" style="font-family: sans-serif;">${app.n}</span>
+                </a>
+            `;
+        });
+        appsHtml += '</div>';
+        
+        msgBox.innerHTML += `
+        <div class="chat-msg chat-bot shadow-md border border-pink-500" style="width: 100%; max-width: 100%;">
+            <strong class="text-cyan-400 block mb-1 text-xs"><i class="fa-solid fa-layer-group mr-1"></i> Direktori Aplikasi:</strong>
+            <p class="text-[9px] text-slate-300 mb-2">Pilih aplikasi untuk membukanya di tab baru:</p>
+            ${appsHtml}
+        </div>`;
+        speakText("Membuka direktori My Aplikasi. Silakan pilih aplikasi yang ingin Anda buka di tab baru.");
+        setTimeout(() => { msgBox.scrollTop = msgBox.scrollHeight; }, 50);
+    }, 500);
+}
+
+async function handleChat(e) {
     e.preventDefault();
     const inp = document.getElementById('chat-input');
     const val = inp.value.trim();
     if(!val) return;
+    
     const msgBox = document.getElementById('chatbot-messages');
     msgBox.innerHTML += `<div class="chat-msg chat-user shadow-md border border-cyan-400">${val}</div>`;
     inp.value = '';
     
-    setTimeout(() => {
-        let ans = "Meong! Maaf saya kurang mengerti. Coba tanyakan seputar anatomi, karies, gusi, cabut gigi, obat, rontgen, kawat gigi, gigi palsu, gigi anak, sariawan, teknologi, atau AI kedokteran gigi.";
-        let q = val.toLowerCase();
-        
-        if(q.includes("programmer") || q.includes("hartadi") || q.includes("pembuat") || q.includes("profil")) { botProgrammerInfo(); return; }
-        else if(q.includes("anatomi") || q.includes("enamel") || q.includes("dentin") || q.includes("pulpa")) ans = "<b>Modul 1 (Anatomi):</b> Gigi punya 4 jaringan utama. Enamel (atap keras pelindung dari hidroksiapatit), Dentin (tembok berpori penghantar ngilu), Pulpa (ruang saraf & vaskular), dan Sementum (pelapis akar).";
-        else if(q.includes("karies") || q.includes("lubang")) ans = "<b>Modul 2 (Karies):</b> Gigi berlubang terjadi karena interaksi 4 faktor (Teori Keyes). Kuman (S. mutans) memakan sisa gula dan membuang asam yang melarutkan enamel pada pH kritis 5.5. Kurangi ngemil manis!";
-        else if(q.includes("gusi") || q.includes("periodontitis") || q.includes("karang") || q.includes("berdarah")) ans = "<b>Modul 3 (Penyakit Periodontal):</b> Gusi berdarah (Gingivitis) sering karena karang gigi (Kalkulus) yang menusuk. Kalau dibiarkan, kuman Red Complex akan merusak tulang penyangga (Periodontitis) sehingga gigi sehat bisa goyang dan copot sendiri.";
-        else if(q.includes("cabut") || q.includes("darah") || q.includes("dry socket") || q.includes("bedah")) ans = "<b>Modul 4 (Bedah Mulut):</b> Habis cabut gigi, JANGAN meludah kuat atau menyedot minuman! Ini agar 'bekuan darah (blood clot)' tidak lepas. Kalau lepas, tulang akan terekspos udara dan rasanya nyeri parah (disebut Dry Socket).";
-        else if(q.includes("obat") || q.includes("parasetamol") || q.includes("ibuprofen") || q.includes("amoksisilin")) ans = "<b>Modul 5 (Farmakologi):</b> Parasetamol aman untuk maag tapi anti-radangnya lemah. NSAID (Ibuprofen) ampuh untuk bengkak tapi bahaya untuk lambung. Amoksisilin adalah antibiotik lini 1, jika alergi penisilin dokter akan memberi Klindamisin.";
-        else if(q.includes("rontgen") || q.includes("panoramik") || q.includes("radiologi")) ans = "<b>Modul 6 (Radiologi):</b> Rontgen Periapikal untuk melihat 1-3 gigi detail sampai ke akar. Rontgen Panoramik itu foto layar lebar untuk melihat seluruh rahang dari ujung kiri ke kanan sekaligus (bagus untuk cek impaksi).";
-        else if(q.includes("orto") || q.includes("kawat") || q.includes("tonggos") || q.includes("cakil")) ans = "<b>Modul 7 (Ortodonsia):</b> Maloklusi Kelas II itu rahang bawah mundur (Tonggos), Kelas III rahang bawah maju (Cakil). Perawatan orto menata senyum estetis dan mengembalikan fungsi gigitan normal.";
-        else if(q.includes("palsu") || q.includes("bridge") || q.includes("implan") || q.includes("prosto")) ans = "<b>Modul 8 (Prostodonsia):</b> Gigi palsu ada Lepasan (GTSL/GTL) yang bisa dicopot sikat, dan Cekat (Bridge) yang dilem permanen. Ada juga Dental Implan (baut titanium biokompatibel yang ditanam bedah ke dalam tulang rahang).";
-        else if(q.includes("anak") || q.includes("botol") || q.includes("pedo")) ans = "<b>Modul 9 (Gigi Anak):</b> Karies Botol Susu (ECC) merusak gigi depan atas balita yang suka tidur ngempeng susu manis. Dokter gigi anak biasa memakai psikologi 'Tell-Show-Do' agar anak tidak trauma alat medis.";
-        else if(q.includes("sariawan") || q.includes("jamur") || q.includes("kandidiasis") || q.includes("etika")) ans = "<b>Modul 10 (Penyakit Mulut):</b> Sariawan biasa (RAS) pinggirnya merah tengahnya keputihan. Kalau ada plak putih tebal yang bisa dikerok, itu infeksi jamur Kandidiasis (sering saat imun tubuh turun).";
-        else if(q.includes("digital") || q.includes("laser") || q.includes("cad") || q.includes("cetak")) ans = "<b>Modul 11 (Teknologi Masa Depan):</b> Dokter gigi kini jarang mencetak pakai adonan karet mual, tapi pakai Intraoral Scanner 3D! Gigi palsu dipahat otomatis oleh mesin (CAD/CAM Milling). Bedah gusi juga pakai Laser Diode yang minim darah.";
-        else if(q.includes("ai") || q.includes("robot") || q.includes("kecerdasan")) ans = "<b>Modul 12 (AI Dentistry):</b> Kecerdasan Buatan (Deep Learning/CNN) kini bisa mendeteksi lubang tersembunyi (karies) langsung dari foto rontgen! Ada juga asisten Lengan Robot (Yomi) untuk memastikan bor implan dokter tidak meleset 1 milimeter pun.";
-        
+    const typingId = 'typing-' + Date.now();
+    msgBox.innerHTML += `<div id="${typingId}" class="chat-msg chat-bot shadow-md border border-slate-600 text-cyan-400 font-mono text-xs animate-pulse"><i class="fa-solid fa-microchip fa-spin"></i> Sedang memproses...</div>`;
+    setTimeout(() => { msgBox.scrollTop = msgBox.scrollHeight; }, 50);
+
+    let q = val.toLowerCase();
+    let ans = "";
+
+    // Shortcuts
+    if(q.includes("programmer") || q.includes("hartadi") || q.includes("pembuat") || q.includes("profil")) { 
+        document.getElementById(typingId).remove();
+        botProgrammerInfo(); 
+        return; 
+    }
+    else if(q.includes("aplikasi") || q.includes("app")) {
+        document.getElementById(typingId).remove();
+        botMyAplikasi();
+        return;
+    }
+    // Modul Data
+    else if(q.includes("anatomi") || q.includes("enamel") || q.includes("dentin") || q.includes("pulpa")) ans = "<b>Modul 1 (Anatomi):</b> Gigi punya 4 jaringan utama. Enamel (atap keras pelindung dari hidroksiapatit), Dentin (tembok berpori penghantar ngilu), Pulpa (ruang saraf & vaskular), dan Sementum (pelapis akar).";
+    else if(q.includes("karies") || q.includes("lubang")) ans = "<b>Modul 2 (Karies):</b> Gigi berlubang terjadi karena interaksi 4 faktor (Teori Keyes). Kuman (S. mutans) memakan sisa gula dan membuang asam yang melarutkan enamel pada pH kritis 5.5. Kurangi ngemil manis!";
+    else if(q.includes("gusi") || q.includes("periodontitis") || q.includes("karang") || q.includes("berdarah")) ans = "<b>Modul 3 (Penyakit Periodontal):</b> Gusi berdarah (Gingivitis) sering karena karang gigi (Kalkulus) yang menusuk. Kalau dibiarkan, kuman Red Complex akan merusak tulang penyangga (Periodontitis) sehingga gigi sehat bisa goyang dan copot sendiri.";
+    else if(q.includes("cabut") || q.includes("darah") || q.includes("dry socket") || q.includes("bedah")) ans = "<b>Modul 4 (Bedah Mulut):</b> Habis cabut gigi, JANGAN meludah kuat atau menyedot minuman! Ini agar 'bekuan darah (blood clot)' tidak lepas. Kalau lepas, tulang akan terekspos udara dan rasanya nyeri parah (disebut Dry Socket).";
+    else if(q.includes("obat") || q.includes("parasetamol") || q.includes("ibuprofen") || q.includes("amoksisilin")) ans = "<b>Modul 5 (Farmakologi):</b> Parasetamol aman untuk maag tapi anti-radangnya lemah. NSAID (Ibuprofen) ampuh untuk bengkak tapi bahaya untuk lambung. Amoksisilin adalah antibiotik lini 1, jika alergi penisilin dokter akan memberi Klindamisin.";
+    else if(q.includes("rontgen") || q.includes("panoramik") || q.includes("radiologi")) ans = "<b>Modul 6 (Radiologi):</b> Rontgen Periapikal untuk melihat 1-3 gigi detail sampai ke akar. Rontgen Panoramik itu foto layar lebar untuk melihat seluruh rahang dari ujung kiri ke kanan sekaligus (bagus untuk cek impaksi).";
+    else if(q.includes("orto") || q.includes("kawat") || q.includes("tonggos") || q.includes("cakil")) ans = "<b>Modul 7 (Ortodonsia):</b> Maloklusi Kelas II itu rahang bawah mundur (Tonggos), Kelas III rahang bawah maju (Cakil). Perawatan orto menata senyum estetis dan mengembalikan fungsi gigitan normal.";
+    else if(q.includes("palsu") || q.includes("bridge") || q.includes("implan") || q.includes("prosto")) ans = "<b>Modul 8 (Prostodonsia):</b> Gigi palsu ada Lepasan (GTSL/GTL) yang bisa dicopot sikat, dan Cekat (Bridge) yang dilem permanen. Ada juga Dental Implan (baut titanium biokompatibel yang ditanam bedah ke dalam tulang rahang).";
+    else if(q.includes("anak") || q.includes("botol") || q.includes("pedo")) ans = "<b>Modul 9 (Gigi Anak):</b> Karies Botol Susu (ECC) merusak gigi depan atas balita yang suka tidur ngempeng susu manis. Dokter gigi anak biasa memakai psikologi 'Tell-Show-Do' agar anak tidak trauma alat medis.";
+    else if(q.includes("sariawan") || q.includes("jamur") || q.includes("kandidiasis") || q.includes("etika")) ans = "<b>Modul 10 (Penyakit Mulut):</b> Sariawan biasa (RAS) pinggirnya merah tengahnya keputihan. Kalau ada plak putih tebal yang bisa dikerok, itu infeksi jamur Kandidiasis (sering saat imun tubuh turun).";
+    else if(q.includes("digital") || q.includes("laser") || q.includes("cad") || q.includes("cetak")) ans = "<b>Modul 11 (Teknologi Masa Depan):</b> Dokter gigi kini jarang mencetak pakai adonan karet mual, tapi pakai Intraoral Scanner 3D! Gigi palsu dipahat otomatis oleh mesin (CAD/CAM Milling). Bedah gusi juga pakai Laser Diode yang minim darah.";
+    else if(q.includes("ai") || q.includes("robot") || q.includes("kecerdasan")) ans = "<b>Modul 12 (AI Dentistry):</b> Kecerdasan Buatan (Deep Learning/CNN) kini bisa mendeteksi lubang tersembunyi (karies) langsung dari foto rontgen! Ada juga asisten Lengan Robot (Yomi) untuk memastikan bor implan dokter tidak meleset 1 milimeter pun.";
+    
+    if (ans !== "") {
+        document.getElementById(typingId).remove();
         msgBox.innerHTML += `<div class="chat-msg chat-bot shadow-md border border-slate-600"><strong class="text-pink-400 block mb-1 text-xs"><i class="fa-solid fa-cat mr-1"></i> DentBot:</strong>${ans}</div>`;
+        speakText(ans);
         setTimeout(() => { msgBox.scrollTop = msgBox.scrollHeight; }, 50);
-    }, 600);
+    } else {
+        // Fallback untuk pertanyaan diluar topik (Wikipedia & Google Search) dengan extract detail
+        try {
+            const searchUrl = `https://id.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&exsentences=7&exintro=1&explaintext=1&generator=search&gsrsearch=${encodeURIComponent(val)}&gsrlimit=1&origin=*`;
+            const wikiResp = await fetch(searchUrl);
+            const wikiData = await wikiResp.json();
+            
+            document.getElementById(typingId).remove();
+
+            if (wikiData.query && wikiData.query.pages) {
+                const pages = wikiData.query.pages;
+                const pageId = Object.keys(pages)[0];
+                const extract = pages[pageId].extract;
+                const pageTitle = pages[pageId].title;
+                const sourceUrl = `https://id.wikipedia.org/wiki/${encodeURIComponent(pageTitle.replace(/ /g, '_'))}`;
+                const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(val)}`;
+                const geminiUrl = `https://gemini.google.com/app`;
+                
+                ans = `<b>Menjawab di luar topik medis gigi:</b><br><br><span class="text-slate-200">${extract}</span><br><br>
+                <div class="mt-3 text-[10px] flex flex-col gap-2 font-sans">
+                    <a href="${sourceUrl}" target="_blank" class="bg-slate-800 border border-slate-600 text-white px-2.5 py-2 rounded hover:bg-slate-700 transition-colors flex items-center gap-2"><i class="fa-brands fa-wikipedia-w text-slate-400"></i> Detail Wikipedia</a>
+                    <a href="${googleSearchUrl}" target="_blank" class="bg-slate-800 border border-blue-500/50 text-blue-300 px-2.5 py-2 rounded hover:bg-slate-700 transition-colors flex items-center gap-2"><i class="fa-brands fa-google"></i> Google Search Reguler</a>
+                    <a href="${geminiUrl}" target="_blank" class="bg-slate-800 border border-purple-500/50 text-purple-300 px-2.5 py-2 rounded hover:bg-slate-700 transition-colors flex items-center gap-2"><i class="fa-solid fa-sparkles"></i> Analisis Google AI (Gemini)</a>
+                </div>`;
+                speakText(extract);
+            } else {
+                const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(val)}`;
+                const geminiUrl = `https://gemini.google.com/app`;
+                
+                ans = `Maaf, DentBot tidak menemukan informasi detail di Wikipedia terkait pencarian tersebut.<br><br>
+                <div class="mt-3 text-[10px] flex flex-col gap-2 font-sans">
+                    <a href="${googleSearchUrl}" target="_blank" class="bg-slate-800 border border-blue-500/50 text-blue-300 px-2.5 py-2 rounded hover:bg-slate-700 transition-colors flex items-center gap-2"><i class="fa-brands fa-google"></i> Cari "${val}" di Google</a>
+                    <a href="${geminiUrl}" target="_blank" class="bg-slate-800 border border-purple-500/50 text-purple-300 px-2.5 py-2 rounded hover:bg-slate-700 transition-colors flex items-center gap-2"><i class="fa-solid fa-sparkles"></i> Tanya Google AI (Gemini)</a>
+                </div>`;
+                speakText(`Maaf, DentBot tidak menemukan informasi terkait ${val}. Silakan gunakan jalan pintas berikut untuk mencari secara manual.`);
+            }
+            msgBox.innerHTML += `<div class="chat-msg chat-bot shadow-md border border-slate-600"><strong class="text-pink-400 block mb-1 text-xs"><i class="fa-solid fa-cat mr-1"></i> DentBot (Web Search):</strong>${ans}</div>`;
+            setTimeout(() => { msgBox.scrollTop = msgBox.scrollHeight; }, 50);
+        } catch (error) {
+            document.getElementById(typingId).remove();
+            const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(val)}`;
+            ans = `Maaf, terjadi kesalahan koneksi jaringan saat mencoba mencari jawaban di luar topik.<br><br>
+            <a href="${googleSearchUrl}" target="_blank" class="text-cyan-400 hover:underline mt-2 inline-block text-[10px]"><i class="fa-brands fa-google"></i> Cari manual di Google</a>`;
+            msgBox.innerHTML += `<div class="chat-msg chat-bot shadow-md border border-slate-600"><strong class="text-pink-400 block mb-1 text-xs"><i class="fa-solid fa-triangle-exclamation mr-1"></i> DentBot:</strong>${ans}</div>`;
+            speakText("Maaf, terjadi kesalahan koneksi jaringan saat memproses permintaan Anda.");
+            setTimeout(() => { msgBox.scrollTop = msgBox.scrollHeight; }, 50);
+        }
+    }
 }
 
 // === FLASHCARD GENERATOR ===
